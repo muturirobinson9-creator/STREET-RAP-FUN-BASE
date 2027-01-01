@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07100a"><title>STREETRAP FUN BASE 🎵</title>
+<style>
+:root{--bg:#070d08;--panel:#111a14;--panel2:#14251a;--line:#243329;--green:#28ff70;--green2:#0fe45d;--muted:#9ba79e;--white:#f4f7f4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:14px Arial,Helvetica,sans-serif}
+header{padding:25px 3% 18px;border-bottom:1px solid var(--line);background:#08100a}
+.brand{font-size:25px;font-weight:900;letter-spacing:.5px;color:var(--green)}.accountbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}.accountbar input{width:min(190px,100%);padding:9px}.accountbar .action{padding:9px 12px}.tagline{font-size:10px;letter-spacing:2.4px;color:#8d9b90;margin-top:7px}
+nav{display:flex;gap:9px;overflow-x:auto;padding:14px 2.2%;background:#0a120c;position:sticky;top:0;z-index:10;border-bottom:1px solid #1d2b20}
+nav button{white-space:nowrap;background:#121c15;color:#e5ece6;border:1px solid #29382d;border-radius:30px;padding:11px 18px;font-weight:500}
+nav button.active{background:var(--green);color:#061009;border-color:var(--green);font-weight:800}
+main{max-width:1050px;margin:auto;padding:22px 3% 50px}.page{display:none}.page.active{display:block}
+.hero{border:1px solid #24382a;border-radius:19px;padding:27px 22px;background:linear-gradient(110deg,#101a13 15%,#123b22 100%);min-height:215px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(27px,5vw,38px);line-height:1.08;margin:0 0 19px;font-weight:900}.hero h1 span{color:var(--green)}.hero p{color:#aab5ad;line-height:1.6;margin:0 0 20px}.primary{background:var(--green);color:#061009;border:0;border-radius:30px;padding:13px 19px;font-weight:800;cursor:pointer;align-self:flex-start}
+h2{font-size:19px;margin:24px 0 16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.feature,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;min-height:130px}.feature .emoji{font-size:22px}.feature h3{font-size:15px;margin:9px 0 22px}.feature p,.muted{color:var(--muted);font-size:12px;line-height:1.5;margin:0}
+.note{margin-top:16px;border-left:3px solid var(--green);background:#101a12;padding:13px 14px;color:#cbd5cd;font-size:12px;line-height:1.5}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.formbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:12px 0}
+label{display:grid;gap:7px;color:#dfe8e1;font-size:12px;margin-bottom:12px}input,textarea{width:100%;background:#080f09;border:1px solid #304033;border-radius:8px;padding:11px;color:white;font:inherit}textarea{min-height:75px;resize:vertical}input[type=file]{padding:8px}
+.action{background:var(--green);color:#061009;border:0;border-radius:8px;padding:11px 15px;font-weight:800;cursor:pointer}.secondary{background:#243329;color:#eef5ef;border:1px solid #3a4b3d}.danger{background:#552626;color:white}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.item strong{display:block;margin-bottom:5px}.item small{color:var(--muted)}audio,video{max-width:100%;width:230px}.empty{padding:18px;border:1px dashed #344337;border-radius:12px;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#738078;font-size:11px;padding:20px}
+@media(max-width:560px){main{padding:18px 3% 40px}.grid,.formgrid{grid-template-columns:1fr}.hero{padding:24px 20px}.brand{font-size:23px}.feature{min-height:120px}}
+</style>
+</head>
+<body>
+<header><div class="brand">STREETRAP FUN BASE 🎵</div><div class="tagline">THE HOME OF UNDERGROUND RAP · KENYA</div><div class="accountbar"><input id="authEmail" type="email" placeholder="Email address" autocomplete="email"><input id="authPassword" type="password" placeholder="Password" autocomplete="current-password"><button class="action" id="signIn">Sign in</button><button class="action secondary" id="signUp">Create account</button><button class="action secondary" id="signOut" hidden>Sign out</button><span id="authStatus" class="muted">Connecting to cloud…</span></div></header>
+<nav id="nav">
+<button class="active" data-page="home">Home</button><button data-page="music">Music</button><button data-page="videos">Videos</button><button data-page="artists">Artists</button><button data-page="battles">Rap battles</button><button data-page="community">Community</button><button data-page="admin">Admin</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="hero"><h1>REAL STREET MUSIC.<br><span>REAL TALENT.</span></h1><p>Discover upcoming rappers, underground sounds, music videos and street culture.</p><button class="primary" data-go="music">Explore music →</button></div>
+<h2>Explore the base</h2>
+<div class="grid">
+<div class="feature" data-open="music"><div class="emoji">🎧</div><h3>Music & mixtapes</h3><p>Discover independent sounds.</p></div>
+<div class="feature" data-open="videos"><div class="emoji">🎬</div><h3>Rap videos</h3><p>Watch local performances.</p></div>
+<div class="feature" data-open="artists"><div class="emoji">🥷</div><h3>Artist profiles</h3><p>Meet upcoming artists.</p></div>
+<div class="feature" data-open="battles"><div class="emoji">🔥</div><h3>Rap battles</h3><p>Show your skills.</p></div>
+</div>
+<div class="note">Cloud edition: content is shared with everyone on STREETRAP FUN BASE. Create a free account or sign in to publish. Media is stored in Supabase Storage.</div>
+</section>
+
+<section id="music" class="page"><p class="tagline">INDEPENDENT SOUND</p><h2>Music & mixtapes</h2><div id="musicList"></div>
+<div class="formbox"><h2>Upload a track</h2><form id="musicForm"><label>Track title<input id="mTitle" required maxlength="100"></label><label>Artist name<input id="mArtist" required maxlength="60"></label><label>Audio file<input id="mFile" type="file" accept="audio/*" required></label><button class="action">Upload track to cloud</button></form><p id="musicStatus" class="muted"></p></div></section>
+
+<section id="videos" class="page"><p class="tagline">VISUAL CULTURE</p><h2>Rap videos</h2><div id="videoList"></div>
+<div class="formbox"><h2>Add a video</h2><form id="videoForm"><label>Video title<input id="vTitle" required maxlength="100"></label><label>Artist<input id="vArtist" required maxlength="60"></label><label>Video file<input id="vFile" type="file" accept="video/*" required></label><button class="action">Upload video to cloud</button></form><p id="videoStatus" class="muted"></p></div></section>
+
+<section id="artists" class="page"><p class="tagline">THE VOICES</p><h2>Artist profiles</h2><div id="artistList"></div>
+<div class="formbox"><h2>Create artist profile</h2><form id="artistForm"><label>Artist / crew name<input id="aName" required maxlength="60"></label><label>Bio<textarea id="aBio" maxlength="500"></textarea></label><button class="action">Save artist</button></form></div></section>
+
+<section id="battles" class="page"><p class="tagline">BARS ONLY</p><h2>Rap battles</h2><div id="battleList"></div>
+<div class="formbox"><h2>Post a battle challenge</h2><form id="battleForm"><label>Rapper name<input id="bName" required maxlength="60"></label><label>Challenge / bars<textarea id="bText" required maxlength="1000"></textarea></label><button class="action">Post challenge</button></form></div></section>
+
+<section id="community" class="page"><p class="tagline">THE BLOCK</p><h2>Community board</h2><div id="communityList"></div>
+<div class="formbox"><h2>Share with the community</h2><form id="communityForm"><label>Your name<input id="cName" required maxlength="60"></label><label>Message<textarea id="cText" required maxlength="1000"></textarea></label><button class="action">Publish to community</button></form></div></section>
+
+<section id="admin" class="page"><p class="tagline">CONTROL ROOM</p><h2>Cloud dashboard</h2><div class="grid" id="stats"></div><div class="note">This dashboard shows public content totals. Members can delete only the content they personally uploaded. Platform-wide moderation and administrator privileges are not configured yet.</div><p id="adminStatus" class="muted"></p></section>
+</main>
+<footer>© <span id="year"></span> STREETRAP FUN BASE 🎵 · Independent voices, street culture.</footer>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://xzirfpkeizkntwnoczej.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_UVd7aFzLAeOQtwuJouCw9g_BsLwxYC3';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=s=>document.querySelector(s);
+let currentUser=null, rows=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const status=(el,msg)=>{const n=$(el);if(n)n.textContent=msg};
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));window.scrollTo(0,0);render()}
+$('#nav').addEventListener('click',e=>{if(e.target.dataset.page)go(e.target.dataset.page)});
+document.addEventListener('click',e=>{if(e.target.dataset.go)go(e.target.dataset.go);if(e.target.dataset.open)go(e.target.dataset.open);if(e.target.dataset.del)removeRow(e.target.dataset.id)});
+function authUI(){const signed=!!currentUser;$('#authEmail').hidden=signed;$('#authPassword').hidden=signed;$('#signIn').hidden=signed;$('#signUp').hidden=signed;$('#signOut').hidden=!signed;status('#authStatus',signed?`Signed in: ${currentUser.email}`:'Sign in or create an account to upload.')}
+async function refresh(){const {data,error}=await supabase.from('srfb_content').select('*').order('created_at',{ascending:false});if(error)throw error;rows=data||[];render()}
+function cardMarkup(x){const owner=currentUser&&currentUser.id===x.created_by;let media='';if(x.media_path){const {data}=supabase.storage.from('streetrap-media').getPublicUrl(x.media_path);media=x.content_type==='music'?`<audio controls preload="none" src="${esc(data.publicUrl)}"></audio>`:`<video controls preload="none" src="${esc(data.publicUrl)}"></video>`}return `<article class="item"><div><strong>${esc(x.title)}</strong><small>${esc(x.artist_name||'')}${x.body?'<br>'+esc(x.body):''}</small></div>${media}${owner?`<button class="action danger" data-del="1" data-id="${x.id}">Delete</button>`:''}</article>`}
+function renderList(selector,type){const a=rows.filter(x=>x.content_type===type);$(selector).innerHTML=a.length?a.map(cardMarkup).join(''):'<div class="empty">Nothing here yet. Be the first to add something.</div>'}
+function render(){renderList('#musicList','music');renderList('#videoList','videos');renderList('#artistList','artists');renderList('#battleList','battles');renderList('#communityList','posts');$('#stats').innerHTML=[['Tracks','music'],['Videos','videos'],['Artists','artists'],['Battles','battles'],['Community posts','posts']].map(([label,type])=>`<div class="feature"><h3>${label}</h3><strong style="font-size:28px;color:var(--green)">${rows.filter(x=>x.content_type===type).length}</strong></div>`).join('')}
+async function requireUser(){if(!currentUser){alert('Please sign in or create an account first.');return false}return true}
+async function uploadMedia(form,type,titleId,artistId,fileId,statusId){$(form).addEventListener('submit',async e=>{e.preventDefault();if(!await requireUser())return;const f=$(fileId).files[0];if(!f)return;if(f.size>50*1024*1024){status(statusId,'Choose a file smaller than 50 MB.');return}status(statusId,'Uploading to secure cloud storage…');try{const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=`${currentUser.id}/${crypto.randomUUID()}-${safe}`;const {error:upErr}=await supabase.storage.from('streetrap-media').upload(path,f,{contentType:f.type||'application/octet-stream',upsert:false});if(upErr)throw upErr;const {error:dbErr}=await supabase.from('srfb_content').insert({content_type:type,title:$(titleId).value.trim(),artist_name:$(artistId).value.trim(),media_path:path,media_type:f.type,created_by:currentUser.id});if(dbErr){await supabase.storage.from('streetrap-media').remove([path]);throw dbErr}e.target.reset();status(statusId,'Uploaded successfully and shared online.');await refresh()}catch(err){status(statusId,'Upload failed: '+err.message)}})}
+uploadMedia('#musicForm','music','#mTitle','#mArtist','#mFile','#musicStatus');uploadMedia('#videoForm','videos','#vTitle','#vArtist','#vFile','#videoStatus');
+async function addText(form,type,titleId,bodyId){$(form).addEventListener('submit',async e=>{e.preventDefault();if(!await requireUser())return;const title=$(titleId).value.trim(),body=bodyId?$(bodyId).value.trim():'';try{const {error}=await supabase.from('srfb_content').insert({content_type:type,title,artist_name:type==='artists'?'': '',body,created_by:currentUser.id});if(error)throw error;e.target.reset();await refresh()}catch(err){alert('Could not publish: '+err.message)}})}
+addText('#artistForm','artists','#aName','#aBio');addText('#battleForm','battles','#bName','#bText');addText('#communityForm','posts','#cName','#cText');
+$('#signUp').onclick=async()=>{const email=$('#authEmail').value.trim(),password=$('#authPassword').value;if(!email||password.length<6){status('#authStatus','Enter a valid email and a password of at least 6 characters.');return}const {data,error}=await supabase.auth.signUp({email,password});if(error){status('#authStatus',error.message);return}if(data.session){currentUser=data.user;authUI();status('#authStatus','Account created and signed in.')}else status('#authStatus','Check your email to confirm your account, then sign in.')};
+$('#signIn').onclick=async()=>{const {data,error}=await supabase.auth.signInWithPassword({email:$('#authEmail').value.trim(),password:$('#authPassword').value});if(error){status('#authStatus',error.message);return}currentUser=data.user;authUI();status('#authStatus','Signed in.');};
+$('#signOut').onclick=async()=>{const {error}=await supabase.auth.signOut();if(error){status('#authStatus',error.message);return}currentUser=null;authUI();await refresh()};
+async function removeRow(id){const row=rows.find(x=>x.id===id);if(!row||!currentUser||row.created_by!==currentUser.id)return;if(!confirm('Delete this item?'))return;try{const {error}=await supabase.from('srfb_content').delete().eq('id',id);if(error)throw error;if(row.media_path)await supabase.storage.from('streetrap-media').remove([row.media_path]);await refresh()}catch(err){alert('Delete failed: '+err.message)}}
+supabase.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;authUI()});
+(async()=>{try{const {data:{session}}=await supabase.auth.getSession();currentUser=session?.user||null;authUI();await refresh();$('#year').textContent=new Date().getFullYear();}catch(err){status('#authStatus','Connection error: '+err.message);console.error(err)}})();
+</script></body></html>
